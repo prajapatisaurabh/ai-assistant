@@ -30,11 +30,11 @@ android {
 
     defaultConfig {
         // Play Store package name (permanent once published).
-        applicationId "com.thitainfo.aiassistant"
+        applicationId "com.thitainfo.writebuddy"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 7
-        versionName "2.1.1"
+        versionCode 8
+        versionName "2.2.0"
     }
 
     signingConfigs {

@@ -36,7 +36,7 @@ export function useBubble() {
     if (!granted) {
       Alert.alert(
         'Permission needed',
-        'To float over other apps, enable "Display over other apps" for AI Assistant.',
+        'To float over other apps, enable "Display over other apps" for WriteBuddy AI.',
       );
       return;
     }

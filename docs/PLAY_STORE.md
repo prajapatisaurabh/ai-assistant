@@ -1,16 +1,13 @@
 # Play Store Submission Kit
 
-Everything needed to publish **AI Assistant** (`com.thitainfo.aiassistant`) to Google Play.
-Upload file: `AI-Assistant.aab` (or `android/app/build/outputs/bundle/release/app-release.aab`).
+Everything needed to publish **WriteBuddy AI** (`com.thitainfo.writebuddy`) to Google Play.
+Upload file: `WriteBuddy-AI.aab` (or `android/app/build/outputs/bundle/release/app-release.aab`).
 
 ---
 
 ## 0. Before you start
 - Google Play Developer account ($25 one-time): https://play.google.com/console
-- Decide a **public app name** (the listing title, max 30 chars). Suggestions:
-  - `AI Assistant Bubble`
-  - `Sparkle AI: Write & Rewrite`
-  - `AI Writing Assistant`
+- Public app name (the listing title, max 30 chars): **WriteBuddy AI** (decided).
 - You'll need a **privacy policy URL** (text provided below — host it anywhere public:
   GitHub Pages, Google Sites, Notion public page, etc.).
 
@@ -20,7 +17,7 @@ Upload file: `AI-Assistant.aab` (or `android/app/build/outputs/bundle/release/ap
 
 **App name (≤30 chars):**
 ```
-AI Assistant Bubble
+WriteBuddy AI
 ```
 
 **Short description (≤80 chars):**
@@ -30,7 +27,7 @@ Floating AI to fix, rewrite & summarize text and create social posts—anywhere.
 
 **Full description (≤4000 chars):**
 ```
-AI Assistant is a floating writing helper that works over any app. Tap the bubble
+WriteBuddy AI is a floating writing helper that works over any app. Tap the bubble
 to instantly fix, rewrite, summarize, or repurpose text—without switching apps.
 
 ✨ IMPROVE ANY TEXT
@@ -77,11 +74,11 @@ provider apply to your account.
 
 ## 3. Privacy policy (host this text, then paste the URL in the Console)
 ```
-Privacy Policy — AI Assistant Bubble
+Privacy Policy — WriteBuddy AI
 
 Last updated: [DATE]
 
-AI Assistant Bubble ("the app") is a tool that helps you improve and generate text.
+WriteBuddy AI ("the app") is a tool that helps you improve and generate text.
 
 WHAT WE COLLECT
 We (the developer) do not collect, store, or transmit any of your personal data
@@ -177,7 +174,7 @@ note it has user-generated/AI content if asked.)
 2. **App content**: privacy policy URL, ads (No, unless you add them), target
    audience, data safety, permissions declarations (Section 5).
 3. **Store listing**: paste Section 1 + upload Section 2 graphics.
-4. **Testing → Internal testing → Create release** → upload `AI-Assistant.aab`.
+4. **Testing → Internal testing → Create release** → upload `WriteBuddy-AI.aab`.
    (Play Console asks to enroll in **Play App Signing** — accept it; your upload
    key signs uploads, Google manages the final app-signing key.)
 5. Add yourself as a tester, install via the opt-in link, verify on a real device.

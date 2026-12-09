@@ -134,7 +134,7 @@ class OverlayService : Service() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = NotificationChannel(
                 CHANNEL_ID,
-                "AI Assistant bubble",
+                "WriteBuddy AI bubble",
                 NotificationManager.IMPORTANCE_MIN
             ).apply { setShowBadge(false) }
             (getSystemService(NotificationManager::class.java)).createNotificationChannel(channel)
@@ -145,7 +145,7 @@ class OverlayService : Service() {
             PendingIntent.FLAG_IMMUTABLE
         )
         return NotificationCompat.Builder(this, CHANNEL_ID)
-            .setContentTitle("AI Assistant active")
+            .setContentTitle("WriteBuddy AI active")
             .setContentText("Tap the bubble to improve or share text.")
             .setSmallIcon(R.mipmap.ic_launcher)
             .setOngoing(true)

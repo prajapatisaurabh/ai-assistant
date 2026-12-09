@@ -31,7 +31,7 @@ export const ApiKeyScreen: React.FC = () => {
         style={styles.flex}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <View style={styles.content}>
-          <Text style={[styles.brand, {color: c.primary}]}>AI Assistant</Text>
+          <Text style={[styles.brand, {color: c.primary}]}>WriteBuddy AI</Text>
           <Text style={[styles.subtitle, {color: c.onSurfaceVariant}]}>
             Choose a provider and enter your own API key. It's stored encrypted
             on this device only and used to talk to {p.label} directly.

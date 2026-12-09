@@ -1,5 +1,5 @@
 /**
- * Shared domain types for the AI Assistant app.
+ * Shared domain types for the WriteBuddy AI app.
  */
 
 export type Tone =

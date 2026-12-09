@@ -1,4 +1,4 @@
-# AI Assistant — Android Floating AI Bubble
+# WriteBuddy AI — Android Floating AI Writing Bubble
 
 A **React Native + native Android (Kotlin)** app that puts a draggable AI
 assistant bubble over every app. It improves text, generates social posts, and

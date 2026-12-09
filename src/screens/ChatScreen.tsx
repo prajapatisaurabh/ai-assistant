@@ -214,7 +214,7 @@ export const ChatScreen: React.FC = () => {
             <TextInput
               value={input}
               onChangeText={setInput}
-              placeholder="Message AI Assistant…"
+              placeholder="Message WriteBuddy AI…"
               placeholderTextColor={c.onSurfaceVariant}
               // Enter (and Shift+Enter) inserts a new line; only the send
               // button sends. RN's Android key events carry no Shift modifier,
