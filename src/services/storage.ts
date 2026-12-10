@@ -1,4 +1,4 @@
-import {MMKV} from 'react-native-mmkv';
+import {createMMKV} from 'react-native-mmkv';
 
 /**
  * Fast, synchronous key-value storage for app state (settings, conversation
@@ -8,7 +8,7 @@ import {MMKV} from 'react-native-mmkv';
  * device storage (Android Keystore), then pass it here — do not ship a
  * hard-coded key.
  */
-export const storage = new MMKV({
+export const storage = createMMKV({
   id: 'ai-assistant-store',
   encryptionKey: 'change-me-per-install',
 });
@@ -23,6 +23,6 @@ export const mmkvStorage = {
     storage.set(name, value);
   },
   removeItem: (name: string) => {
-    storage.delete(name);
+    storage.remove(name);
   },
 };

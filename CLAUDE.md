@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-An Android-only React Native 0.75 app (TypeScript) plus a hand-written Kotlin native layer that draws a floating AI bubble over other apps. It is **BYOK with no backend**: the app calls the user's chosen LLM provider (**OpenAI** or **Google Gemini**) directly with the user's own key, which is stored encrypted on the device. `docs/ARCHITECTURE.md` has sequence diagrams for the key gate, streaming, clipboard quick-actions and the bubble lifecycle.
+An Android-only React Native 0.77 app (TypeScript) plus a hand-written Kotlin native layer that draws a floating AI bubble over other apps. It is **BYOK with no backend**: the app calls the user's chosen LLM provider (**OpenAI** or **Google Gemini**) directly with the user's own key, which is stored encrypted on the device. `docs/ARCHITECTURE.md` has sequence diagrams for the key gate, streaming, clipboard quick-actions and the bubble lifecycle.
 
 ## Commands
 
@@ -67,6 +67,14 @@ cd android && ./gradlew bundleRelease     # Play Store AAB
 - Clipboard text must never be persisted by the native layer.
 
 **Prompts:** all prompt text is built on-device in `src/prompts/prompts.ts` (`SYSTEM_PROMPT`, `build*Prompt`). The social generator splits the model's output into variations on `---` lines, so prompt changes must keep that delimiter.
+
+## Android build notes (16 KB pages)
+
+- Google Play requires every native `.so` to be 16 KB-aligned. This needs RN 0.77+, NDK r27 (`android/build.gradle`) and the `-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON` cmake flag applied to every library module (bottom of `android/build.gradle`). The New Architecture is on (`newArchEnabled=true`); our legacy `OverlayModule` runs through the interop layer.
+- Storage is `react-native-mmkv` 4 (Nitro): use `createMMKV({...})`, and `.remove()` instead of `.delete()`. Keep `react-native-mmkv` 4.0.1 paired with `react-native-nitro-modules` 0.31.7; newer Nitro versions do not compile on RN 0.77.
+- `react-native-safe-area-context` >= 4.14 and `react-native-screens` >= 3.37 are required on RN 0.77.
+- Gradle can reuse a stale JS bundle after dependency changes, which crashes release builds with `undefined is not a function`. After changing JS dependencies, `rm -rf android/app/build` before `bundleRelease`.
+- To verify alignment: unzip `base/lib/*` from the AAB and check each ELF `PT_LOAD` alignment is >= 16384.
 
 ## Lint rules worth knowing
 

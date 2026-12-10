@@ -1,4 +1,4 @@
-import {MMKV} from 'react-native-mmkv';
+import {createMMKV} from 'react-native-mmkv';
 import {PROVIDER_IDS, ProviderId} from '@/config';
 
 /**
@@ -14,7 +14,7 @@ import {PROVIDER_IDS, ProviderId} from '@/config';
  * once and switch between them without re-pasting. The 'openai' entry keeps the
  * name the single-provider build used, so existing installs keep their key.
  */
-const vault = new MMKV({
+const vault = createMMKV({
   id: 'openai-key-vault',
   encryptionKey: 'byok-vault-key-change-per-install',
 });
@@ -29,10 +29,10 @@ export const keyStorage = {
     vault.set(entryFor(provider), value.trim());
   },
   clear(provider: ProviderId): void {
-    vault.delete(entryFor(provider));
+    vault.remove(entryFor(provider));
   },
   /** Wipes every provider's key. */
   clearAll(): void {
-    PROVIDER_IDS.forEach(id => vault.delete(entryFor(id)));
+    PROVIDER_IDS.forEach(id => vault.remove(entryFor(id)));
   },
 };
