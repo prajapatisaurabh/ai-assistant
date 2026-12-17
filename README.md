@@ -4,6 +4,9 @@ A **React Native + native Android (Kotlin)** app that puts a draggable AI
 assistant bubble over every app. It improves text, generates social posts, and
 summarizes content.
 
+**Status:** version 2.2.1, package `com.thitainfo.writebuddy`, not on Google Play yet. It was earlier called "AI Assistant" (`com.thitainfo.aiassistant`).
+**Privacy policy:** https://www.thitainfo.com/writebuddy-ai/privacy-policy
+
 It uses a **BYOK (Bring Your Own Key)** model with a choice of two providers:
 
 | Provider | Default model | Key | Cost |
