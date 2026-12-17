@@ -4,7 +4,7 @@ buildscript {
         minSdkVersion = 26
         compileSdkVersion = 36
         targetSdkVersion = 36
-        ndkVersion = "26.1.10909125"
+        ndkVersion = "27.1.12297006"
         kotlinVersion = "1.9.24"
     }
     repositories {
@@ -19,3 +19,15 @@ buildscript {
 }
 
 apply plugin: "com.facebook.react.rootproject"
+
+// Google Play requires native libraries aligned to 16 KB pages (Android 15+).
+// NDK r27 only aligns when asked; apply it to every native module we compile.
+subprojects { subproject ->
+    subproject.plugins.withId("com.android.library") {
+        subproject.android.defaultConfig.externalNativeBuild {
+            cmake {
+                arguments "-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON"
+            }
+        }
+    }
+}
